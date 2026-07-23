@@ -1,5 +1,3 @@
-packages:
-  # all packages in subdirectories of packages/ and components/
-  - packages/*
-  # exclude packages that are inside test directories
-  - '!**/test/**'
+allowBuilds:
+  esbuild: set this to true or false
+  vue-demi: set this to true or false
