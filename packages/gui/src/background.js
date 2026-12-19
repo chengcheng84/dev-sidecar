@@ -22,6 +22,7 @@ import minimist from 'minimist'
 import backend from './bridge/backend.js'
 import jsonApi from '@blue-frontier/mitmproxy/src/json.js'
 import log from './utils/util.log.gui.js'
+import { applyAppThemeToNative } from './utils/util.native-theme.js'
 import { resolveMitmproxyPath } from './utils/util.mitmproxy-path.js'
 import { TRAY_ACTIONS, TRAY_PLUGINS } from './generated/tray-plugins.js'
 import { VERSION_3_FEATURE_ENABLED } from './version-3-feature.js'
@@ -111,6 +112,10 @@ try {
 } catch (e) {
   log.error('配置加载失败:', e)
 }
+
+// 同步原生主题（标题栏/系统菜单）：渲染进程的 CSS 主题不会改变原生标题栏，
+// 需在主进程设置 nativeTheme.themeSource，避免暗色主题下标题栏仍是白色。
+applyAppThemeToNative()
 
 let hideDockWhenWinClose
   = DevSidecar.api.config.get().app.dock.hideWhenWinClose || false
